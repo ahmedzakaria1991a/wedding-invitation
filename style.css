@@ -1,0 +1,97 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Tahoma;
+}
+
+body{
+  height:100vh;
+  background:url('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=1200') center/cover;
+}
+
+.overlay{
+  background:rgba(0,0,0,0.5);
+  width:100%;
+  height:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.invitation-card{
+  width:90%;
+  max-width:450px;
+  background:white;
+  padding:40px 30px;
+  border-radius:20px;
+  text-align:center;
+}
+
+h1{
+  color:#c59d5f;
+  margin-bottom:20px;
+}
+
+.welcome-text{
+  margin-bottom:15px;
+  color:#555;
+}
+
+h2{
+  margin-bottom:10px;
+  color:#222;
+}
+
+.date{
+  margin-bottom:25px;
+  color:#777;
+}
+
+form{
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+}
+
+input{
+  padding:14px;
+  border:1px solid #ddd;
+  border-radius:10px;
+  font-size:16px;
+}
+
+.buttons{
+  display:flex;
+  gap:10px;
+}
+
+button{
+  flex:1;
+  padding:14px;
+  border:none;
+  border-radius:10px;
+  font-size:16px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.attend-btn{
+  background:#c59d5f;
+  color:white;
+}
+
+.decline-btn{
+  background:#999;
+  color:white;
+}
+
+button:hover{
+  opacity:0.9;
+}
+
+#message{
+  margin-top:20px;
+  color:green;
+  font-weight:bold;
+}
