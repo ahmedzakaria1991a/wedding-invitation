@@ -7,7 +7,7 @@
 
 body{
   height:100vh;
-  background:url('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=1200') center/cover;
+  background:url(./assets/images/bg.jpg) center/cover;
 }
 
 .overlay{
