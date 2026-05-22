@@ -1,106 +1,18 @@
-import { db } from './firebase.js';
-
-import {
-  collection,
-  getDocs,
-  deleteDoc,
-  doc
-}
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-const table =
-  document.getElementById('guestsTable');
-
-async function renderGuests(){
-
-  table.innerHTML = '';
-
-  let attendingCount = 0;
-  let declinedCount = 0;
-  let totalGuests = 0;
-
-  const querySnapshot =
-    await getDocs(collection(db, "guests"));
-
-  querySnapshot.forEach((documentData) => {
-
-    const guest = documentData.data();
-
-    const id = documentData.id;
-
-    if(guest.status === 'attending'){
-
-      attendingCount++;
-
-      totalGuests += Number(guest.guests);
-
-    }else{
-
-      declinedCount++;
-    }
-
-    const row = `
+import{db as t}from"./firebase.js";import{collection as e,onSnapshot as n,deleteDoc as o,doc as s}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";let table=document.getElementById("guestsTable"),firstLoad=!0,notifySound=new Audio("https://assets.mixkit.co/active_storage/sfx/2354/2354-preview.mp3");function playSound(){notifySound.currentTime=0,notifySound.play().catch(()=>{console.log("Sound blocked by browser autoplay policy")})}n(e(t,"guests"),t=>{table.innerHTML="";let e=0,n=0,o=0;t.forEach(t=>{let s=t.data(),a=t.id;"attending"===s.status?(e++,o+=Number(s.guests)):n++,table.innerHTML+=`
       <tr>
-
-        <td>${guest.name}</td>
-
-        <td>${guest.phone}</td>
-
-        <td>${guest.guests}</td>
-
-        <td class="${
-          guest.status === 'attending'
-            ? 'attending'
-            : 'declined'
-        }">
-
-          ${
-            guest.status === 'attending'
-              ? 'حاضر'
-              : 'معتذر'
-          }
-
+        <td>${s.name}</td>
+        <td>${s.phone}</td>
+        <td>${s.guests}</td>
+        <td class="${"attending"===s.status?"attending":"declined"}">
+          ${"attending"===s.status?"حاضر":"معتذر"}
         </td>
-
-<td>
-  ${
-    guest.createdAt?.seconds
-      ? new Date(guest.createdAt.seconds * 1000).toLocaleDateString()
-      : "—"
-  }
-</td>
         <td>
-
-          <button
-            class="delete-btn"
-            onclick="deleteGuest('${id}')"
-          >
+          ${s.createdAt?.seconds?new Date(1e3*s.createdAt.seconds).toLocaleDateString():"—"}
+        </td>
+        <td>
+          <button class="delete-btn" onclick="deleteGuest('${a}')">
             حذف
           </button>
-
         </td>
-
       </tr>
-    `;
-
-    table.innerHTML += row;
-  });
-
-  document.getElementById('attendingCount')
-    .innerText = attendingCount;
-
-  document.getElementById('declinedCount')
-    .innerText = declinedCount;
-
-  document.getElementById('totalGuests')
-    .innerText = totalGuests;
-}
-
-window.deleteGuest = async function(id){
-
-  await deleteDoc(doc(db, "guests", id));
-
-  renderGuests();
-}
-
-renderGuests();
+    `}),document.getElementById("attendingCount").innerText=e,document.getElementById("declinedCount").innerText=n,document.getElementById("totalGuests").innerText=o,firstLoad||playSound(),firstLoad=!1}),window.deleteGuest=async function(e){await o(s(t,"guests",e))},"true"!==localStorage.getItem("admin")&&(window.location.href="login.html"),window.logout=function(){localStorage.removeItem("admin"),window.location.href="login.html"};
